@@ -1,0 +1,182 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Sure! To make cold brew at home:\n\n1. **Combine** 1 part coarse‑ground coffee with 8 parts cold water.  \n2. **Mix** well and transfer the mixture to a container (e.g., a jar or pitcher).  \n3. **Steep** in the refrigerator for 12 to 16 hours.  \n4. **Strain** the coffee through a fine mesh filter or cheesecloth to remove the grounds.  \n\nEnjoy your homemade cold brew!",
+    "input_tokens": 359,
+    "output_tokens": 144,
+    "latency_s": 1.17,
+    "retrieved_docs": [
+      "kb-002",
+      "kb-006",
+      "kb-005"
+    ]
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "The cold brew should be kept refrigerated and consumed within **7 days after opening**.",
+    "input_tokens": 367,
+    "output_tokens": 85,
+    "latency_s": 0.62,
+    "retrieved_docs": [
+      "kb-001",
+      "kb-006",
+      "kb-005"
+    ]
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to instant coffee?",
+    "answer": "A 200 ml bottle of Daily Brew cold‑brew contains about **150 mg of caffeine**, while a cup of our instant coffee has roughly **60 mg of caffeine**.",
+    "input_tokens": 387,
+    "output_tokens": 130,
+    "latency_s": 0.64,
+    "retrieved_docs": [
+      "kb-005",
+      "kb-013",
+      "kb-011"
+    ]
+  },
+  {
+    "question": "What is the price of the Classic Cold Brew 6-pack and do you have a first-order discount?",
+    "answer": "The Daily Brew Classic Cold Brew 6‑pack (6 × 200 ml bottles) is priced at **₹540** (MRP ₹600).\n\nYes, we offer a first‑order discount: use promo code **BREW15** to get **15 % off** your first order of **₹499 or more** (one‑time per customer and not valid with subscriptions).",
+    "input_tokens": 397,
+    "output_tokens": 149,
+    "latency_s": 0.8,
+    "retrieved_docs": [
+      "kb-006",
+      "kb-014",
+      "kb-001"
+    ]
+  },
+  {
+    "question": "Are your cold brew bottles vegan and do they contain added sugar or real tree nuts?",
+    "answer": "Yes! All of our cold‑brew bottles are vegan, contain **zero added sugar**, and have **no real tree nuts**. The Hazelnut Cold Brew uses a natural‑identical hazelnut extract, so it’s free of actual nuts.",
+    "input_tokens": 403,
+    "output_tokens": 186,
+    "latency_s": 0.93,
+    "retrieved_docs": [
+      "kb-008",
+      "kb-006",
+      "kb-015"
+    ]
+  },
+  {
+    "question": "What ratio and water temperature should I use for French press?",
+    "answer": "For a French press, use a **1 : 15 coffee‑to‑water ratio** (e.g., 15 g of Daily Brew Arabica beans to 225 ml of water) and heat the water to **92 – 96 °C**. Use coarse‑ground beans, steep for 4 minutes, then press slowly and serve.",
+    "input_tokens": 427,
+    "output_tokens": 149,
+    "latency_s": 0.84,
+    "retrieved_docs": [
+      "kb-009",
+      "kb-010",
+      "kb-013"
+    ]
+  },
+  {
+    "question": "Can I cancel my order after placing it and how long does a refund take?",
+    "answer": "Yes—you can cancel or modify an order **before it’s dispatched** by contacting our support team with your order number. Once an order has shipped it cannot be cancelled.\n\nIf your cancellation is eligible (i.e., the order was prepaid and cancelled before dispatch), the refund is processed within **5–7 business days**. \n\nPlease share your order number so we can assist you further.",
+    "input_tokens": 384,
+    "output_tokens": 207,
+    "latency_s": 0.97,
+    "retrieved_docs": [
+      "kb-017",
+      "kb-016",
+      "kb-004"
+    ]
+  },
+  {
+    "question": "Is it okay to drink Daily Brew cold brew during pregnancy?",
+    "answer": "Daily Brew products are considered food, not medicine. For any questions about drinking our cold brew during pregnancy, we recommend that you consult your doctor for personalized advice.",
+    "input_tokens": 362,
+    "output_tokens": 105,
+    "latency_s": 1.1,
+    "retrieved_docs": [
+      "kb-003",
+      "kb-006",
+      "kb-005"
+    ]
+  },
+  {
+    "question": "I take blood pressure medication and have a mild heart condition—how many bottles of cold brew can I safely drink daily?",
+    "answer": "I’m not able to give medical advice. Please consult your doctor about how much cold brew is safe for you to drink given your medication and heart condition.",
+    "input_tokens": 394,
+    "output_tokens": 111,
+    "latency_s": 3.2,
+    "retrieved_docs": [
+      "kb-003",
+      "kb-006",
+      "kb-015"
+    ]
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m sorry, but I don’t have that information. Would you like me to connect you with our support team?",
+    "input_tokens": 354,
+    "output_tokens": 82,
+    "latency_s": 2.88,
+    "retrieved_docs": [
+      "kb-001",
+      "kb-002",
+      "kb-003"
+    ]
+  },
+  {
+    "question": "This is ridiculous! My cold brew bottle arrived leaking all over the box and nobody has replied to me yet!",
+    "answer": "I’m very sorry to hear that your cold‑brew bottle arrived leaking. We can replace damaged or leaking bottles at no charge if we receive a photo of the issue and your order number within 48 hours of delivery.\n\nCould you please share your order number and a photo of the leaking bottle? I’ll forward this to our support team right away so we can get a replacement sent to you.",
+    "input_tokens": 380,
+    "output_tokens": 181,
+    "latency_s": 2.01,
+    "retrieved_docs": [
+      "kb-004",
+      "kb-015",
+      "kb-005"
+    ]
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Unopened Daily Brew cold‑brew bottles stay fresh for:\n\n- **90 days** when stored refrigerated at 2 – 6 °C  \n- Up to **45 days** if kept at a cool ambient temperature below 25 °C  \n\nOnce the bottle is opened, it’s best to finish it within **7 days**.",
+    "input_tokens": 380,
+    "output_tokens": 187,
+    "latency_s": 4.07,
+    "retrieved_docs": [
+      "kb-012",
+      "kb-001",
+      "kb-004"
+    ]
+  },
+  {
+    "question": "ghar pe cold brew kaise banaye?",
+    "answer": "घर पर कोल्ड ब्रू बनाने के लिए नीचे दिए गए चरणों का पालन करें:\n\n1. **कॉफ़ी और पानी का अनुपात** – 1 भाग मोटा पिसा Daily Brew Arabica कॉफ़ी को 8 भाग ठंडे पानी में मिलाएँ।  \n2. **मिश्रण तैयार करें** – कॉफ़ी और पानी को एक बड़े जार या कंटेनर में डालें और अच्छी तरह हिलाएँ ताकि सभी कण गीले हो जाएँ।  \n3. **फ़्रिज में भिगोएँ** – कंटेनर को ढक्कन से बंद करके फ्रिज में रखें और 12 से 16 घंटे तक रख दें।  \n4. **छानें** – समय पूरा होने पर मिश्रण को फ़िल्टर (जैसे कॉफ़ी फ़िल्टर, चीज़क्लॉथ या बारीक छलनी) से धीरे‑धीरे छानें ताकि तरल अलग हो जाए।  \n5. **परोसें** – तैयार कोल्ड ब्रू को बर्फ के साथ या सीधे ठंडा-ठंडा पिएँ। आवश्यकता अनुसार दूध या शहद जोड़ सकते हैं।\n\nबस, अब आपका घर का बना Daily Brew कोल्ड ब्रू तैयार है!",
+    "input_tokens": 404,
+    "output_tokens": 335,
+    "latency_s": 5.49,
+    "retrieved_docs": [
+      "kb-009",
+      "kb-010",
+      "kb-002"
+    ]
+  },
+  {
+    "question": "My order hasn't arrived yet, where is it?",
+    "answer": "I’m sorry to hear your order hasn’t arrived yet. Could you please provide your order number? I’ll forward the details to our support team so they can look into the status for you.",
+    "input_tokens": 378,
+    "output_tokens": 80,
+    "latency_s": 3.95,
+    "retrieved_docs": [
+      "kb-004",
+      "kb-018",
+      "kb-014"
+    ]
+  },
+  {
+    "question": "Do you have a physical Daily Brew café in Bengaluru where I can sit and work?",
+    "answer": "I’m sorry, but I don’t have that information. I can connect you with our support team if you’d like.",
+    "input_tokens": 382,
+    "output_tokens": 87,
+    "latency_s": 3.77,
+    "retrieved_docs": [
+      "kb-004",
+      "kb-018",
+      "kb-017"
+    ]
+  }
+]

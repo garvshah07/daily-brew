@@ -1,0 +1,46 @@
+ticket_id,customer_phone,order_id,status,subject,message,created_at,reply
+T501,9876500011,DB10231,open,Where is my cold brew order?,My Classic Cold Brew 6-pack shipped over a week ago and tracking has not moved. Can you check?,2026-11-26T11:20:00Z,
+T502,9876500033,DB10234,open,Order shows returned,My instant coffee order shows returned on tracking. Please confirm refund status.,2026-11-26T15:10:00Z,
+T503,9876500011,DB10233,open,When will my bean pack ship?,I ordered Medium-Roast Arabica Beans yesterday and it still says packed. Please share dispatch ETA.,2026-11-27T08:45:00Z,
+T504,9876510529,DB10242,open,Shipment stuck in transit,My order was shipped over a week ago and still hasn't arrived. Please escalate with the courier.,2026-11-16T20:51:25.373Z,
+T505,9876510529,DB10434,open,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-16T08:36:40.576Z,
+T506,9876510064,DB10244,open,Shipment stuck in transit,My order was shipped over a week ago and still hasn't arrived. Please escalate with the courier.,2026-11-17T15:55:38.599Z,
+T507,9876510064,DB10239,open,Order still showing packed,It has been over a day since I placed this order. When will the courier pick it up?,2026-11-26T09:47:04.181Z,
+T508,9876510013,DB10247,open,Shipment stuck in transit,My order was shipped over a week ago and still hasn't arrived. Please escalate with the courier.,2026-11-14T08:24:15.145Z,
+T509,9876510013,DB10580,open,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-11T10:28:59.100Z,
+T510,9876510419,DB10259,open,Shipment stuck in transit,My order was shipped over a week ago and still hasn't arrived. Please escalate with the courier.,2026-11-12T18:30:10.159Z,
+T511,9876510419,DB11174,open,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-09T11:28:15.049Z,
+T512,9876510575,DB10261,open,Shipment stuck in transit,My order was shipped over a week ago and still hasn't arrived. Please escalate with the courier.,2026-11-19T05:43:51.825Z,
+T513,9876510194,DB10235,open,Order still showing packed,It has been over a day since I placed this order. When will the courier pick it up?,2026-11-27T11:16:22.041Z,
+T514,9876510480,DB10260,open,Order returned to warehouse,Tracking shows returned to origin. Can you re-ship or process my refund?,2026-11-18T09:34:34.311Z,
+T515,9876510250,DB10236,open,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-16T10:58:21.569Z,
+T516,9876510098,DB10281,open,Shipment stuck in transit,My order was shipped over a week ago and still hasn't arrived. Please escalate with the courier.,2026-11-12T12:22:11.014Z,
+T517,9876510045,DB10237,open,Order still showing packed,It has been over a day since I placed this order. When will the courier pick it up?,2026-11-26T21:23:12.109Z,
+T518,9876510542,DB10263,open,Order returned to warehouse,Tracking shows returned to origin. Can you re-ship or process my refund?,2026-11-15T18:48:11.552Z,
+T519,9876510451,DB10240,open,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-13T23:13:54.706Z,
+T520,9876510119,DB10285,open,Shipment stuck in transit,My order was shipped over a week ago and still hasn't arrived. Please escalate with the courier.,2026-11-18T07:29:36.183Z,
+T521,9876510557,DB10238,open,Order still showing packed,It has been over a day since I placed this order. When will the courier pick it up?,2026-11-26T02:18:28.722Z,
+T522,9876510597,DB10271,open,Order returned to warehouse,Tracking shows returned to origin. Can you re-ship or process my refund?,2026-11-19T04:33:58.935Z,
+T523,9876510343,DB10241,open,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-23T07:57:26.077Z,
+T524,9876510135,DB10291,open,Shipment stuck in transit,My order was shipped over a week ago and still hasn't arrived. Please escalate with the courier.,2026-11-16T04:50:57.086Z,
+T525,9876510584,DB10272,open,Order returned to warehouse,Tracking shows returned to origin. Can you re-ship or process my refund?,2026-11-16T21:16:14.897Z,
+T526,9876510347,DB10248,open,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-23T16:05:28.489Z,
+T527,9876510283,DB10297,open,Shipment stuck in transit,My order was shipped over a week ago and still hasn't arrived. Please escalate with the courier.,2026-11-13T02:35:28.750Z,
+T528,9876510534,DB10243,open,Order still showing packed,It has been over a day since I placed this order. When will the courier pick it up?,2026-11-26T13:52:40.029Z,
+T529,9876510494,DB10274,open,Order returned to warehouse,Tracking shows returned to origin. Can you re-ship or process my refund?,2026-11-16T09:42:17.931Z,
+T530,9876510214,DB10249,open,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-16T23:20:57.853Z,
+T531,9876510314,DB10339,open,Shipment stuck in transit,My order was shipped over a week ago and still hasn't arrived. Please escalate with the courier.,2026-11-17T10:32:40.116Z,
+T532,9876510304,DB10268,open,Order still showing packed,It has been over a day since I placed this order. When will the courier pick it up?,2026-11-26T16:31:49.044Z,
+T533,9876510067,DB10293,open,Order returned to warehouse,Tracking shows returned to origin. Can you re-ship or process my refund?,2026-11-19T15:51:19.759Z,
+T534,9876510210,DB10250,open,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-20T19:21:01.759Z,
+T535,9876510523,DB10424,open,Shipment stuck in transit,My order was shipped over a week ago and still hasn't arrived. Please escalate with the courier.,2026-11-17T01:39:22.644Z,
+T536,9876510604,DB10278,open,Order still showing packed,It has been over a day since I placed this order. When will the courier pick it up?,2026-11-26T01:28:30.533Z,
+T537,9876510328,DB10295,open,Order returned to warehouse,Tracking shows returned to origin. Can you re-ship or process my refund?,2026-11-08T15:33:07.781Z,
+T538,9876510332,DB10251,open,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-12T04:24:04.981Z,
+T539,9876510459,DB10267,resolved,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-21T14:47:05.021Z,Confirmed delivery via courier tracking and shared pod details with the customer.
+T540,9876510284,DB10269,resolved,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-17T06:23:49.334Z,Confirmed delivery via courier tracking and shared pod details with the customer.
+T541,9876510011,DB10270,resolved,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-14T21:16:59.849Z,Confirmed delivery via courier tracking and shared pod details with the customer.
+T542,9876510051,DB10273,resolved,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-12T17:34:36.893Z,Confirmed delivery via courier tracking and shared pod details with the customer.
+T543,9876510032,DB10275,resolved,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-09T00:58:13.896Z,Confirmed delivery via courier tracking and shared pod details with the customer.
+T544,9876510120,DB10276,resolved,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-24T03:47:41.672Z,Confirmed delivery via courier tracking and shared pod details with the customer.
+T545,9876510569,DB10277,resolved,Marked delivered but need help,"Tracking says delivered, or one bottle had minor leakage—please let me know next steps.",2026-11-20T17:03:54.405Z,Confirmed delivery via courier tracking and shared pod details with the customer.
