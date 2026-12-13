@@ -1,0 +1,172 @@
+Phase 4 is complete and we now have our verified Part B evaluation numbers (69.5% input token reduction, 64.3% latency reduction, 48.5% cost reduction, 15/15 quality).
+
+Now let's implement PHASE 5: Part C ("Where is my order?" Support Tool) + Full-Stack Frontend Integration (Part B Chat + Part C Support Desk).
+
+### Tasks for Phase 5
+
+1. **Starter Data & 1,000-Order Dataset Generator (`data/` & `scripts/generateData.js`)**:
+   - First, ensure `data/orders.csv` starts with the exact 4 rows from the assignment (`DB10231`, `DB10232`, `DB10233`, `DB10234`) and `data/tickets.csv` starts with the exact 2 rows (`T501`, `T502`).
+   - Create `scripts/generateData.js` (runnable via `node scripts/generateData.js`) that preserves those exact starter rows and appends realistic Indian D2C coffee orders to reach **1,000 total rows** in `data/orders.csv` and **45 rows** in `data/tickets.csv`.
+   - Use deterministic seeded generation so results are reproducible, including realistic Indian names, 10-digit phones, pin codes (`560034`, `400050`, `110017`, `395007`, `600001`, etc.), couriers (`Delhivery`, `BlueDart`, `XpressBees`, `DTDC`), AWBs, statuses (`packed`, `shipped`, `delivered`, `returned`), and timestamps anchored around late November 2026 (`2026-11-27T12:00:00`) so that:
+     - Several `shipped` orders are >7 days old (triggering the delayed flag).
+     - Several customers have >1 `open` ticket (including starter customer `9876500011` Asha R, who already has `T501` open—give her a second open ticket `T503` so the multi-ticket flag is immediately visible on load).
+   - Run `node scripts/generateData.js` so `data/orders.csv` has 1,000 rows and `data/tickets.csv` has 45 rows.
+
+2. **Backend Models, Seeding & Part C Endpoints (`server/`)**:
+   - Create Mongoose schemas in `server/src/models/Order.js` and `server/src/models/Ticket.js` with explicit indexes on `customer_phone`, `order_id`, and `awb`.
+   - Create `scripts/seedDb.js` (and `"seed": "node ../scripts/seedDb.js"` in `server/package.json`) to import `data/orders.csv` and `data/tickets.csv` into MongoDB when `MONGODB_URI` is configured.
+   - Build a clean data-access repository in `server/src/orders/orderRepository.js` that queries MongoDB when connected, and automatically falls back to indexing `data/orders.csv` and `data/tickets.csv` in memory (using Maps keyed by `customer_phone`, `order_id`, and `awb`) when `MONGODB_URI` is not set—so the app works out-of-the-box in under 5 minutes without requiring a local MongoDB daemon.
+   - Implement `server/src/services/support.service.js`, `server/src/controllers/support.controller.js`, and `server/src/routes/support.routes.js`:
+     - `GET /api/orders/search?q=<query>`: Matches by `customer_phone`, `order_id`, or `awb` (case-insensitive), finds the matching customer's phone number, and returns **all orders for that customer sorted newest first (`created_at` desc)**, all tickets for that customer, and flags (`isDelayed` for any `shipped` order >7 days old relative to dataset reference/current date, and `hasMultipleOpenTickets` when open ticket count > 1).
+     - `GET /api/tickets?status=open`: Returns open tickets enriched with that customer's latest order, flags (`isDelayed`, `hasMultipleOpenTickets`, `openTicketCount`), and an auto-generated **suggested reply** tailored to the latest order's status (`packed`, `shipped`, `delivered`, `returned`, or no order found).
+     - `PATCH /api/tickets/:ticketId/reply`: Accepts `{ "reply": "..." }`, stores the sent reply, marks the ticket as `"resolved"`, and returns the updated ticket.
+
+3. **React + Tailwind Support & AI Dashboard (`client/`)**:
+   - Build a clean, responsive internal dashboard in `client/src/` with two navigation tabs:
+     - **Order & Ticket Support (Part C)**:
+       - Search bar supporting phone number, order ID, or AWB, with one-click demo query chips (`9876500011`, `DB10234`, `BD772110`, plus a delayed order example).
+       - Customer Orders panel showing all orders for the matched customer **newest first**, status badges, courier/AWB details, and a prominent red **"Delayed (>7d Shipped)"** badge where applicable.
+       - Open Tickets Queue showing customer info, **"Multiple Open Tickets"** alert badge when open tickets > 1, latest order summary, an **editable textarea pre-filled with the status-based suggested reply**, and a **"Send Reply & Resolve"** button wired to `PATCH /api/tickets/:ticketId/reply`.
+     - **Brew Buddy Assistant (Part B)**:
+       - Clean customer chat tester wired to `POST /api/chat` with sample prompt chips (including Hinglish and medical edge cases), displaying Brew Buddy's response, retrieved BM25 KB sources (`kb-001`, etc.), input/output token counts, and latency.
+
+### Strict Rules for Phase 5
+1. Keep all code in clean, modular JavaScript (no TypeScript).
+2. Verify `node scripts/generateData.js` generates 1,000 order rows and 45 ticket rows cleanly.
+3. Verify the backend endpoints (`GET /api/orders/search`, `GET /api/tickets`, `PATCH /api/tickets/:ticketId/reply`) and frontend production build (`npm run build --prefix client`) succeed without errors.
+4. Show me a summary of created files and verification results, then wait for my approval before Phase 6 (Documentation, `AI_NOTES.md`, `README.md`, and final polish).
+Phase 5 (Part C Support Tool + Full-Stack Frontend Integration) is complete.
+
+1. Created & Updated Files
+Data & Scripts
+data/orders.csv
+: Starts with the 4 starter rows (DB10231–DB10234) and expands to 1,000 total rows (1,001 lines including header).
+data/tickets.csv
+: Starts with the 2 starter rows (T501, T502), adds T503 for Asha R (9876500011), and expands to 45 total rows (46 lines including header).
+scripts/generateData.js
+: Deterministic seeded generator preserving starter rows and anchoring timestamps around 2026-11-27T12:00:00Z.
+scripts/seedDb.js
+: Idempotent MongoDB bulk upsert & index sync script (npm run seed in server/).
+Backend (server/)
+server/package.json
+: Added "seed": "node ../scripts/seedDb.js".
+server/src/config/db.js
+: Loads server/.env and exports connectDB, getDatabaseStatus, and mongoose.
+server/src/utils/csv.js
+: Shared RFC-4180 CSV parser used by both the repository fallback and seedDb.js.
+server/src/models/Order.js
+ & 
+server/src/models/Ticket.js
+: Mongoose schemas with explicit indexes on customer_phone, order_id, awb, ticket_id, and status, plus compound index { customer_phone: 1, created_at: -1 }.
+server/src/orders/orderRepository.js
+: Queries MongoDB when connected and automatically falls back to in-memory Map indexes over data/orders.csv and data/tickets.csv when MONGODB_URI is unset.
+server/src/services/support.service.js
+: Computes isDelayed (shipped > 7 days relative to SUPPORT_REFERENCE_DATE || "2026-11-27T12:00:00Z"), hasMultipleOpenTickets (openTicketCount > 1), and status-tailored suggested replies (packed, shipped, delivered, returned, or no order found).
+server/src/controllers/support.controller.js
+, 
+server/src/routes/support.routes.js
+, and 
+server/src/app.js
+: Registered GET /api/orders/search, GET /api/tickets, and PATCH /api/tickets/:ticketId/reply.
+Frontend (client/src/)
+client/src/api/dailyBrewApi.js
+: API client for /api/health, /api/chat, /api/orders/search, /api/tickets, and /api/tickets/:ticketId/reply.
+client/src/components/StatusBadge.jsx
+: Reusable order status, Delayed (>7d Shipped), and Multiple Open Tickets badges.
+client/src/components/SupportDashboard.jsx
+: Part C dashboard with phone/Order ID/AWB search, one-click demo chips (9876500011, DB10234, BD772110, DB10242), newest-first customer orders panel, and open-tickets queue with editable suggested replies and resolve workflow.
+client/src/components/BrewBuddyChat.jsx
+: Part B Brew Buddy chat UI displaying retrieved BM25 KB sources, token counts, and latency.
+client/src/App.jsx
+: Top navigation tabs switching between Order & Ticket Support (Part C) and Brew Buddy Assistant (Part B) with API health and data-source indicator.
+2. Verification Results
+Dataset generation (node scripts/generateData.js):
+Generated 1000 orders in data/orders.csv (1001 lines) and 45 tickets in data/tickets.csv (46 lines), preserving DB10231–DB10234, T501–T502, and adding T503 for 9876500011.
+Seeding script syntax (node --check scripts/seedDb.js): passed.
+Part C backend endpoints (CSV fallback mode against running Express server):
+GET /api/orders/search?q=9876500011 -> orders=DB10233,DB10231 (newest first), delayed=True, multi=True.
+GET /api/orders/search?q=DB10234 -> status=returned.
+GET /api/orders/search?q=BD772110 -> order=DB10232.
+GET /api/orders/search?q=DB10242 -> delayed=True.
+GET /api/tickets?status=open -> 38 open tickets before reply; PATCH /api/tickets/T502/reply resolved T502 and reduced open queue count to 37.
+Frontend production build (npm run build --prefix client):
+Built 33 modules cleanly into client/dist/ in 1.28s.
+Ready for your approval before moving to Phase 6 (Documentation, AI_NOTES.md, README.md, and final polish).
+
+
+Phase 5 is approved! Now let's complete PHASE 6: Final Documentation (`README.md`, `AI_NOTES.md`, `AGENTS.md`) and Final Polish.
+
+### Tasks for Phase 6
+
+1. **Align `optimized.py` zero-score behavior with `server/src/retrieval/bm25.js`**:
+   - In `optimized.py` (`BM25Retriever.retrieve`), when no document has `score > 0`, return `[]` (matching `server/src/retrieval/bm25.js`) instead of falling back to arbitrary zero-score documents.
+
+2. **Write the complete `README.md` at the project root**:
+   Include all required sections clearly and concisely:
+   - **Project Overview**: Daily Brew — Part B ("Brew Buddy" AI Assistant) + Part C ("Where is my order?" Internal Support Tool).
+   - **Run in Under 5 Minutes**: Exact commands for:
+     1. Backend (`cd server && npm install && npm run dev`) — noting automatic CSV fallback when `MONGODB_URI` is omitted, plus optional `npm run seed` for MongoDB.
+     2. Frontend (`cd client && npm install && npm run dev`).
+     3. Part B Python Evaluation (`pip install -r requirements.txt`, `cp .env.example .env`, `python baseline.py`, `python optimized.py`, `python scripts/summarize_eval.py`).
+   - **Part B: Optimization Strategy & Measured Results**:
+     - Why BM25 top-3 retrieval was chosen (zero external embedding API cost, deterministic, fast `<2ms` local indexing, measurable token savings, Hinglish/synonym query normalization).
+     - Exact cost formula used:
+       `Cost per 1,000 queries (₹) = 1000 * ((avg_input_tokens * $0.15 / 1,000,000) + (avg_output_tokens * $0.60 / 1,000,000)) * ₹92.40` (Groq `openai/gpt-oss-120b`).
+     - Exact measured comparison table:
+       - Baseline (`baseline.py`): Avg input tokens `1256.8`, Avg output tokens `159.33`, Est. cost per 1,000 questions `₹26.25`, Avg latency `6.05s`, Good answers `15 / 15`.
+       - Mine (`optimized.py` — BM25 Top-3): Avg input tokens `383.87` (-69.5%), Avg output tokens `147.87` (-7.2%), Est. cost per 1,000 questions `₹13.52` (-48.5%), Avg latency `2.16s` (-64.3%), Good answers `15 / 15`.
+   - **Part B Bonus — Scaling Daily Brew to Dubai (Multi-Country Setup)**:
+     - Concise explanation of how a country/tenant config (`config/regions.json` with `currency: "AED"`, localized shipping SLAs, region-scoped `kb/<country>/` directories, and language/locale system prompt instructions for English & Arabic) supports a second country without duplicating application code.
+   - **Part C: Scaling to 1 Lakh (100,000) Orders**:
+     - Direct answer explaining why linear CSV scans degrade at 100,000 rows (`O(N)`), and how **B-tree indexes** on `customer_phone`, `order_id` (unique), and `awb`—combined with a **compound index** `{ customer_phone: 1, created_at: -1 }` in MongoDB (or SQLite/PostgreSQL)—keep lookups `O(log N)` (<5 ms) and eliminate in-memory sorting.
+   - **What I Would Do Next With Another Week**:
+     - 4 concrete improvements (hybrid BM25 + lightweight embedding fallback, automated LLM-as-a-judge CI evaluation, real-time courier webhook tracking updates, and support agent authentication/audit logs).
+
+3. **Write the complete `AI_NOTES.md` at the project root**:
+   Document our real engineering catches accurately:
+   - **3 Places Where the AI Got Something Wrong or Sub-Optimal (and How I Caught & Fixed Them)**:
+     1. *Rewriting `baseline.py` starter signature & schema*: AI initially replaced `(answer_text, input_tokens, output_tokens)` and `latency_s` with a custom dict and `latency_ms`. Caught in Phase 2 code review and restored the exact starter contract.
+     2. *Hardcoding deprecated Groq model `llama-3.3-70b-versatile`*: Caused a `404 model_not_found` error when running `baseline.py`. Caught on live execution, queried Groq's `/models` endpoint to confirm `openai/gpt-oss-120b`, and updated both Python and Node.js clients plus INR pricing constants.
+     3. *BM25 stopword & Hinglish/delivery query misses*: Initial BM25 tokenizer matched irrelevant documents on `"the"` (Q10) and missed `kb-004` on `"My order hasn't arrived yet, where is it?"` (Q14). Caught during dry-run evaluation and fixed with stopword filtering, query-only synonym/Hinglish expansion, and `score > 0` filtering.
+   - **1 Decision I Made Myself Against the AI's Suggestion (and Why)**:
+     - Preserving the mandatory Python `baseline.py` / `optimized.py` evaluation runner alongside a React + Node.js full-stack web app with an automatic CSV-to-Map fallback (so reviewers can run the entire dashboard in <5 minutes without setting up a local MongoDB server, while keeping Mongoose schemas/indexes ready when `MONGODB_URI` is provided).
+
+4. **Update `AGENTS.md`** so it accurately reflects the completed architecture, file layout, and commands.
+
+### Final Verification Check
+- Verify `python -m py_compile baseline.py optimized.py scripts/summarize_eval.py` passes.
+- Verify no `.env` file or secret keys are tracked in `git status`.
+- Summarize the completed deliverables so I am ready to export AI logs, record the 5-minute Loom walkthrough, and push to GitHub.
+Phase 6 (Documentation & Final Polish) is complete.
+
+1. Completed Updates
+Aligned Zero-Score Retrieval in 
+optimized.py
+:
+Updated BM25Retriever.retrieve to return [] when no KB entry has score > 0 (matching 
+server/src/retrieval/bm25.js
+) and pass "No matching knowledge base entries found." when docs is empty.
+Completed 
+README.md
+:
+Added Project Overview, Run in Under 5 Minutes setup commands (including automatic CSV fallback and optional npm run seed), Part B BM25 strategy, exact openai/gpt-oss-120b INR cost formula, the verified 15-question comparison table (-69.5% input tokens, -64.3% latency, -48.5% cost, 15 / 15 quality), Dubai multi-country setup, 1 lakh (100,000) order B-tree + compound indexing strategy, and What I Would Do Next With Another Week.
+Completed 
+AI_NOTES.md
+:
+Documented the 3 real catches & fixes (baseline.py starter contract restoration, llama-3.3-70b-versatile -> openai/gpt-oss-120b migration + pricing update, and BM25 stopword/Hinglish/zero-score fixes) plus the architectural decision to preserve Python eval scripts alongside a React + Node.js app with automatic CSV-to-Map fallback.
+Updated 
+AGENTS.md
+:
+Synced tech stack (openai/gpt-oss-120b, dual MongoDB/CSV repository), full directory layout, and common commands.
+2. Final Verification Results
+python -m py_compile baseline.py optimized.py scripts/summarize_eval.py: exited 0 (all Python scripts compile cleanly).
+node --check server/src/server.js scripts/generateData.js scripts/seedDb.js: exited 0.
+git status --short: no .env, server/.env, client/.env, node_modules/, dist/, or __pycache__/ files are tracked.
+Select-String across client/src/: zero GROQ_API_KEY references in frontend source.
+Submission Checklist Ready
+Export this AI session log into 
+ai-logs/
+.
+Record your 5-minute Loom walkthrough covering Part B (baseline.py vs. optimized.py metrics + Brew Buddy chat) and Part C (9876500011 multi-ticket/delayed lookup, DB10234, BD772110, suggested reply + resolve).
+Commit and push to GitHub.
+
